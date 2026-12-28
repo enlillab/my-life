@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><title>check</title><pre id="o" style="font:15px/1.6 monospace;white-space:pre-wrap">starting…
-</pre><script src="mz.js"></script><script>
+</pre><script src="mz.js?2"></script><script>
 const say=x=>{o.textContent+=x+'\n'};(async()=>{try{let t=performance.now();const ms=()=>{const d=Math.round(performance.now()-t);t=performance.now();return d+' ms'};
-await MZ.load('en','ar');say('en-ar loaded '+ms());
+let mb=0;await MZ.load('en','ar',b=>mb=b);say('en-ar loaded '+ms()+' '+mb);
 for(const x of['attention','The curious reader asks what the network has learned and how we could know.','Edge computing moves processing closer to the user, which reduces latency. In 5G networks, MEC servers sit beside the base station.'])say((await MZ.tr('en','ar',[x]))[0]+'   ['+ms()+']');
 await MZ.load('ar','en');say('ar-en loaded '+ms());say((await MZ.tr('ar','en',['كان الليل طويلًا، وكان الرجل يمشي وحده في الشارع القديم.']))[0]+'   ['+ms()+']');
 const long=Array.from({length:20},(_,i)=>'Position '+i+' is added to the embedding so that the order of the words is not lost.');await MZ.tr('en','ar',long);say('20 sentences '+ms());
