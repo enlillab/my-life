@@ -1,4 +1,4 @@
-const V='life-17',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','pdf.min.js','pdf.worker.min.js','jszip.min.js'];
+const V='life-18',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','pdf.min.js','pdf.worker.min.js','jszip.min.js'];
 const fresh=u=>fetch(u,{cache:'no-cache'});
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(async f=>{const r=await fresh(f);if(!r.ok)throw f;await c.put(new URL(f,registration.scope).href,r)}))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
